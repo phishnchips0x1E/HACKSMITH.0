@@ -24,11 +24,14 @@ def decrypt_caesar(ciphertext, number):
         else:
             text += letter
     return(text)
-    
+
+commonword = ["the", "and", "sky", "cyber", "you", "that", "have", "this"]
+
 for number in range(0, 26):
-    decrypt_caesar(ciphertext, number)
     result = decrypt_caesar(ciphertext, number)
-    print(result)
+    for word in commonword:
+        if word in result.lower():
+            print(result)
 
 
     
