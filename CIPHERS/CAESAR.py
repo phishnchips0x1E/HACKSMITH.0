@@ -2,7 +2,7 @@
 #            VARIABLES           #
 #================================#
 ciphertext = input("ENTER TEXT TO DECRYPT:  ")
-
+found_match = False
 #================================#
 #            FUNCTIONS           #
 #================================#
@@ -31,7 +31,9 @@ for number in range(0, 26):
     result = decrypt_caesar(ciphertext, number)
     for word in commonword:
         if word in result.lower():
-            print(result)
+            if found_match == False:
+                print("FOUND:" + result)
+                break
 
 
     
