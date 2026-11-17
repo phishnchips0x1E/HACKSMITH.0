@@ -3,6 +3,7 @@
 #================================#
 ciphertext = input("ENTER TEXT TO DECRYPT:  ")
 found_match = False
+possible_results = []
 
 #================================#
 #             CAESAR             #
@@ -43,7 +44,8 @@ for number in range(0, 26):
     for word in commonword:
         if word in result.lower():
             found_match = True
-            print("FOUND: " + result)
+            if result not in possible_results:
+                possible_results.append(("CAESAR:", result))
             break
 
 #================================#
@@ -71,15 +73,14 @@ all_results.append(result)
 for word in commonword:
     if word in result.lower():
         found_match = True
-        print("FOUND: " + result)
+        if result not in possible_results:
+            possible_results.append(("AT BASH", result))
         break
 
 
 #================================#
 #              AFFINE            #
 #================================#
-possible_results = []
-
 def decrypt_affine(ciphertext, a, b):
     text = ""
     a_inverse = pow(a, -1, 26)
@@ -117,23 +118,27 @@ for a in valid_a:
         result = decrypt_affine(ciphertext, a, b)
         all_results.append(result)
 
-        score = 0
-
         for word in commonword:
             if word in result.lower():
-                score = score + 1
-
-            print("SCORE:", score)
-
-        if score >= 1:
-            possible_results.append(result)
-        
-        if score >= 2:
-            found_match = True
-            print("FOUND: " + result)
+                found_match = True
+                if result not in possible_results:
+                    possible_results.append(("AFFINE:", result))
                 
 
-if found_match == False:
-    print("OUPUT IS PROBABLY NOT AN ANSWER FOR NCL. HOWEVER, DOUBLE CHECK IN THE LIST BELOW: ")
-    for result in possible_results:
+if found_match:
+    print("MATCHES FOUND!")
+    for cipher_name, result in possible_results:
+        print(cipher_name, result)
+else:
+    print("NO MATCHES FOUND")
+    print("HERE ARE ALTERNATIVE OPTIONS: ")
+    for result in all_results[:5]:
+        print(result)
+    
+    unique_results = []
+    
+    for result in all_results:
+        if result not in unique_results:
+            unique_results.append(result)
+    for result in unique_results[:5]:
         print(result)
