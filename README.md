@@ -1,5 +1,5 @@
-# CRACKSMITH.0
-original version of cracksmith, used for cracking gibberish :)
+# HACKSMITH.0
+original version of HACKSMITH, used for cracking gibberish :)
 
 NOTE: this was originally for NCL so I could solve cryptography challenges quicker. 
 
